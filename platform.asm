@@ -1,0 +1,47 @@
+.ORIG x3000
+
+; your code here
+GETP
+AND R6, R6, #0
+ADD R6, R6, R2
+ADD R0, R0, #1
+ADD R2, R2, #1
+GETH
+AND R3, R3, #0
+ADD R3, R3, R1
+GETP
+AND R1, R1, #0
+ADD R1, R1, R3
+ADD R1, R1, #1
+
+AND R3, R3, #0
+ADD R3, R3, #1
+LD R4, LENGTH
+BRnzp X_AXIS
+X_AXIS
+AND R2, R2, #0
+ADD R2, R2, R6
+ADD R0, R0, #1
+LD R5, WIDTH
+ADD R4, R4, #-1
+BRn AFTER
+BRzp Z_AXIS
+
+Z_AXIS
+ADD R2, R2, #1
+SETB
+ADD R5, R5, #-1
+BRnz X_AXIS
+BRp Z_AXIS
+
+
+AFTER
+
+
+HALT
+
+; your code here
+
+LENGTH .FILL #10 ; do not remove
+WIDTH .FILL #10 ; do not remove
+.END
